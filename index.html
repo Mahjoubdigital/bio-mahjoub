@@ -467,6 +467,161 @@
   @media (prefers-reduced-motion:reduce){
     *{animation-duration:.001ms !important;transition-duration:.001ms !important}
   }
+
+  /* ---------- SUPABASE TAB ---------- */
+  .sb-state{
+    display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:10px;
+    background:#f8f6fc;border:1px solid #ece7f6;font-size:11.5px;font-weight:600;color:#5f5378;
+    margin-bottom:12px;line-height:1.35;
+  }
+  .sb-dot{width:9px;height:9px;border-radius:50%;flex:0 0 9px;background:#c9c3d8}
+  .sb-dot.ok{background:#25d366;box-shadow:0 0 0 3px rgba(37,211,102,.18)}
+  .sb-dot.err{background:#ff4d6d;box-shadow:0 0 0 3px rgba(255,77,109,.16)}
+  .sb-dot.wait{background:#f5a623;animation:sbPulse 1.2s infinite}
+  @keyframes sbPulse{0%,100%{opacity:1}50%{opacity:.35}}
+  .sb-sql{
+    width:100%;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    font-size:10px;line-height:1.45;border:1px solid #e6e0f2;border-radius:9px;
+    background:#fbfaff;color:#3a3450;padding:9px;resize:vertical;
+  }
+  .sb-actions{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px}
+  /* ---------- VIDEO BLOCK ---------- */
+  .video-block{
+    margin-top:20px;border-radius:16px;overflow:hidden;background:#fff;
+    border:1px solid var(--line);box-shadow:var(--shadow-s);
+  }
+  .video-block[hidden]{display:none}
+  .video-wrap{position:relative;aspect-ratio:16/9;background:#0b0712}
+  .video-wrap iframe,.video-wrap video{
+    position:absolute;inset:0;width:100%;height:100%;border:0;display:block;
+  }
+  .video-cap{padding:11px 14px 13px;background:#fff}
+  .video-cap b{display:block;font-size:13px;color:var(--ink);letter-spacing:.01em}
+  .video-cap span{display:block;font-size:11.5px;color:var(--muted);margin-top:2px}
+
+  /* ---------- ADMIN FAB ---------- */
+  .adm-fab{
+    display:none;
+    position:fixed;left:14px;bottom:14px;z-index:90;width:38px;height:38px;
+    border-radius:50%;border:1px solid rgba(255,255,255,.5);cursor:pointer;
+    background:rgba(97,19,173,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+    align-items:center;justify-content:center;opacity:.55;
+    transition:opacity .2s ease, transform .2s ease, background .2s ease;
+    box-shadow:0 6px 16px rgba(18,18,26,.22);
+  }
+  .adm-fab svg{width:19px;height:19px;fill:#fff}
+  .adm-fab:hover{opacity:1;transform:rotate(35deg) scale(1.05);background:#6113ad}
+
+  /* ---------- ADMIN PANEL ---------- */
+  .adm{position:fixed;inset:0;z-index:200;display:flex;justify-content:flex-end;
+    visibility:hidden;opacity:0;transition:opacity .25s ease, visibility .25s}
+  .adm.open{visibility:visible;opacity:1}
+  .adm-scrim{position:absolute;inset:0;background:rgba(14,8,24,.55);backdrop-filter:blur(3px)}
+  .adm-panel{
+    position:relative;width:min(440px,100%);height:100%;background:#fff;
+    display:flex;flex-direction:column;box-shadow:-14px 0 50px rgba(10,5,20,.35);
+    transform:translateX(100%);transition:transform .28s cubic-bezier(.3,.9,.4,1);
+    font-family:inherit;color:#12121a;
+  }
+  .adm.open .adm-panel{transform:none}
+  .adm-head{
+    display:flex;align-items:center;gap:10px;padding:13px 14px;
+    background:linear-gradient(140deg,#7a2bc4,#6113ad 60%,#4a0d82);color:#fff;flex:0 0 auto;
+  }
+  .adm-head b{display:block;font-size:14px;letter-spacing:.01em}
+  .adm-head small{display:block;font-size:10.5px;opacity:.8;margin-top:1px}
+  .adm-head>div{flex:1;min-width:0}
+  .adm-x{
+    width:30px;height:30px;flex:0 0 30px;border:0;border-radius:50%;cursor:pointer;
+    background:rgba(255,255,255,.18);color:#fff;font-size:18px;line-height:1;
+  }
+  .adm-x:hover{background:rgba(255,255,255,.32)}
+  .adm-lock{padding:24px 18px;text-align:center}
+  .adm-lock p{font-size:12.5px;color:#70708a;margin:0 0 14px;line-height:1.5}
+  .adm-lock input{
+    width:100%;max-width:190px;text-align:center;letter-spacing:.4em;font-size:17px;
+    padding:12px;border:1.5px solid #e3ddf2;border-radius:11px;font-family:inherit;
+    margin-bottom:10px;outline:none;
+  }
+  .adm-lock input:focus{border-color:#6113ad;box-shadow:0 0 0 3px rgba(97,19,173,.14)}
+  .adm-hint{font-size:10.5px;color:#a9a3b8;margin-top:12px}
+  .adm-main{flex:1;display:flex;flex-direction:column;min-height:0}
+  .adm-main[hidden],.adm-foot[hidden],.adm-lock[hidden]{display:none !important}
+  .adm-langbar{display:flex;gap:5px;padding:9px 12px;background:#f8f6fc;border-bottom:1px solid #eee9f6;flex:0 0 auto}
+  .adm-langbar button{
+    flex:1;border:1px solid #e3ddf2;background:#fff;color:#5f5378;border-radius:8px;
+    padding:6px 0;font-family:inherit;font-size:11px;font-weight:800;cursor:pointer;letter-spacing:.04em;
+  }
+  .adm-langbar button.on{background:#6113ad;border-color:#6113ad;color:#fff}
+  .adm-tabs{display:flex;gap:5px;padding:8px 12px;overflow-x:auto;border-bottom:1px solid #eee9f6;flex:0 0 auto;scrollbar-width:none}
+  .adm-tabs::-webkit-scrollbar{display:none}
+  .adm-tabs button{
+    white-space:nowrap;border:1px solid #e3ddf2;background:#fff;color:#5f5378;border-radius:999px;
+    padding:6px 11px;font-family:inherit;font-size:11px;font-weight:700;cursor:pointer;
+  }
+  .adm-tabs button.on{background:#f0e8fa;border-color:#6113ad;color:#6113ad}
+  .adm-body{flex:1;overflow-y:auto;padding:13px 14px 22px;background:#fcfbfe}
+  .adm-body::-webkit-scrollbar{width:6px}
+  .adm-body::-webkit-scrollbar-thumb{background:#ddd6ec;border-radius:99px}
+  .adm-h{font-size:10.5px;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:#6113ad;margin:16px 0 8px}
+  .adm-h:first-child{margin-top:0}
+  .adm-f{display:block;margin-bottom:9px}
+  .adm-f>span{display:block;font-size:10.5px;font-weight:700;color:#70708a;margin-bottom:4px;letter-spacing:.02em}
+  .adm-f input,.adm-f textarea,.adm-select{
+    width:100%;border:1.5px solid #e6e0f2;border-radius:9px;padding:9px 10px;
+    font-family:inherit;font-size:12.5px;color:#12121a;background:#fff;outline:none;
+    transition:border-color .18s ease, box-shadow .18s ease;resize:vertical;
+  }
+  .adm-f input:focus,.adm-f textarea:focus,.adm-select:focus{
+    border-color:#6113ad;box-shadow:0 0 0 3px rgba(97,19,173,.12);
+  }
+  .adm-f input[type=color]{padding:3px;height:38px;cursor:pointer}
+  .adm-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .adm-item{
+    display:flex;gap:9px;align-items:flex-start;padding:9px;border:1px solid #ece7f6;
+    border-radius:10px;background:#fff;margin-bottom:8px;
+  }
+  .adm-thumb{
+    width:62px;height:52px;flex:0 0 62px;border-radius:7px;overflow:hidden;background:#eceaf5;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .adm-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+  .adm-thumb span{font-size:9px;color:#a9a3b8;text-align:center;padding:2px;line-height:1.2}
+  .adm-item-body{flex:1;min-width:0}
+  .adm-item-body .adm-f{margin-bottom:6px}
+  .adm-tools{display:flex;gap:4px;margin-top:2px;flex-wrap:wrap}
+  .adm-mini{
+    border:1px solid #e3ddf2;background:#fff;color:#5f5378;border-radius:7px;
+    min-width:26px;height:26px;padding:0 7px;font-family:inherit;font-size:11px;font-weight:700;
+    cursor:pointer;line-height:1;
+  }
+  .adm-mini:hover{border-color:#6113ad;color:#6113ad}
+  .adm-mini.del:hover{background:#fdecef;border-color:#ff6584;color:#d81b4a}
+  .adm-add{
+    width:100%;border:1.5px dashed #cdc2e6;background:#faf8ff;color:#6113ad;border-radius:10px;
+    padding:9px;font-family:inherit;font-size:12px;font-weight:700;cursor:pointer;
+  }
+  .adm-add:hover{background:#f2ecfd;border-color:#6113ad}
+  .adm-foot{
+    flex:0 0 auto;display:flex;gap:6px;padding:10px 12px;border-top:1px solid #eee9f6;background:#fff;
+    flex-wrap:wrap;
+  }
+  .adm-btn{
+    flex:1;min-width:64px;border:1.5px solid #e3ddf2;background:#fff;color:#5f5378;border-radius:9px;
+    padding:9px 6px;font-family:inherit;font-size:11.5px;font-weight:800;cursor:pointer;
+  }
+  .adm-btn:hover{border-color:#6113ad;color:#6113ad}
+  .adm-btn.primary{background:linear-gradient(140deg,#7a2bc4,#6113ad 60%,#4a0d82);border-color:transparent;color:#fff}
+  .adm-btn.primary:hover{filter:brightness(.94)}
+  .adm-btn.danger:hover{background:#fdecef;border-color:#ff6584;color:#d81b4a}
+  .adm-toast{
+    position:absolute;left:50%;bottom:74px;transform:translateX(-50%) translateY(8px);
+    background:#12121a;color:#fff;font-size:11.5px;font-weight:600;padding:8px 14px;border-radius:999px;
+    opacity:0;pointer-events:none;transition:all .25s ease;white-space:nowrap;
+  }
+  .adm-toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+  .adm-note{font-size:10.5px;color:#a9a3b8;line-height:1.5;margin:6px 0 10px}
+
 </style>
 </head>
 <body>
@@ -510,7 +665,7 @@
       <span class="mono">M</span>
       <i class="coin"></i>
     </div>
-    <h1 class="name">Mahjoub.click</h1>
+    <h1 class="name" id="i-name">Mahjoub.click</h1>
     <p class="tagline" id="i-tagline">Diseñador Web WordPress &amp; SEO Local</p>
     <p class="desc" id="i-desc"></p>
   </header>
@@ -598,6 +753,8 @@
     <div class="dots" id="dots"></div>
   </section>
 
+  <section class="video-block" id="videoBlock" hidden></section>
+
   <nav class="socials" id="socials" aria-label="Links"></nav>
 
   <a class="cta" id="cta" href="#" target="_blank" rel="noopener">
@@ -629,6 +786,47 @@
       </button>
     </form>
   </div>
+</div>
+
+
+<!-- ===================== ADMIN ===================== -->
+<button class="adm-fab" id="admFab" aria-label="Panel de gestión" title="Gestionar la web">
+  <svg viewBox="0 0 24 24"><path d="M19.4 13a7.8 7.8 0 0 0 0-2l2-1.6-2-3.4-2.4 1a7.6 7.6 0 0 0-1.7-1L15 3.5h-4l-.3 2.5a7.6 7.6 0 0 0-1.7 1l-2.4-1-2 3.4L5.6 11a7.8 7.8 0 0 0 0 2l-2 1.6 2 3.4 2.4-1a7.6 7.6 0 0 0 1.7 1l.3 2.5h4l.3-2.5a7.6 7.6 0 0 0 1.7-1l2.4 1 2-3.4-2-1.6zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z"/></svg>
+</button>
+
+<div class="adm" id="adm" aria-hidden="true">
+  <div class="adm-scrim" data-close></div>
+  <aside class="adm-panel" role="dialog" aria-modal="true" aria-label="Panel de gestión">
+    <div class="adm-head">
+      <div>
+        <b>Panel de gestión</b>
+        <small>Contenido, imágenes, colores y enlaces</small>
+      </div>
+      <button class="adm-x" data-close aria-label="Cerrar">&times;</button>
+    </div>
+
+    <div class="adm-lock" id="admLock">
+      <p>Introduce el PIN para gestionar la web.</p>
+      <input id="admPin" type="password" inputmode="numeric" placeholder="PIN" autocomplete="off">
+      <button class="adm-btn primary" id="admEnter">Entrar</button>
+      <p class="adm-hint">PIN por defecto: <b>2026</b> · cámbialo en Ajustes<br>Acceso: 4 toques en el logo, Ctrl+Shift+A o #admin</p>
+    </div>
+
+    <div class="adm-main" id="admMain" hidden>
+      <div class="adm-langbar" id="admLangBar"></div>
+      <div class="adm-tabs" id="admTabs"></div>
+      <div class="adm-body" id="admBody"></div>
+    </div>
+
+    <div class="adm-foot" id="admFoot" hidden>
+      <button class="adm-btn primary" id="admSave">Guardar</button>
+      <button class="adm-btn" id="admExport">HTML</button>
+      <button class="adm-btn" id="admExportJson">JSON</button>
+      <button class="adm-btn danger" id="admReset">Reiniciar</button>
+    </div>
+
+    <div class="adm-toast" id="admToast"></div>
+  </aside>
 </div>
 
 <script>
@@ -1157,6 +1355,247 @@
     }
   };
 
+  var SITE_KEY = "mahjoub-site-v1";
+  var SETTINGS = {
+    name: "Mahjoub.click",
+    phone: CONFIG.phone,
+    whatsapp: CONFIG.whatsapp,
+    email: CONFIG.email,
+    site: CONFIG.site,
+    avatar: CONFIG.avatarUrl || "",
+    pin: "2026",
+    defaultLang: CONFIG.defaultLang,
+    showFab: false,
+    savedAt: 0,
+    supabase: {url:"", key:"", table:"site_content", bucket:"site-media", auto:true},
+    colors: {p1:"#6113ad", p2:"#4a0d82", p3:"#7a2bc4", bg:"#f4f5fb", wa:"#25d366", ink:"#12121a"},
+    video: {on:false, url:"", title:"", sub:""}
+  };
+
+  function applyColors(){
+    var c = SETTINGS.colors || {};
+    var r = document.documentElement.style;
+    if (c.p1) r.setProperty("--gold", c.p1);
+    if (c.p2) r.setProperty("--gold-d", c.p2);
+    if (c.p3) r.setProperty("--gold-l", c.p3);
+    if (c.bg) r.setProperty("--bg", c.bg);
+    if (c.wa) r.setProperty("--wa", c.wa);
+    if (c.ink) r.setProperty("--ink", c.ink);
+  }
+
+  function applyStore(cfg){
+    if (!cfg) return;
+    if (cfg.settings){
+      var sb = SETTINGS.supabase;
+      Object.assign(SETTINGS, cfg.settings);
+      if (!SETTINGS.supabase) SETTINGS.supabase = sb;
+      else SETTINGS.supabase = Object.assign({}, sb, SETTINGS.supabase);
+    }
+    if (cfg.i18n){
+      Object.keys(cfg.i18n).forEach(function(l){
+        if (!I18N[l]) I18N[l] = {};
+        Object.assign(I18N[l], cfg.i18n[l]);
+      });
+    }
+    if (cfg.media){
+      if (cfg.media.extra) EXTRA = cfg.media.extra;
+      if (cfg.media.slides) MEDIA.slides = cfg.media.slides;
+      if (cfg.media.gallery) MEDIA.gallery = cfg.media.gallery;
+      if (cfg.media.catalog) MEDIA.catalog = cfg.media.catalog;
+    }
+    applyColors();
+    applyFab();
+  }
+
+  function loadStore(){
+    var cfg = null;
+    var el = document.getElementById("site-config");
+    if (el && el.textContent.trim()){
+      try { cfg = JSON.parse(el.textContent); } catch(e){}
+    }
+    if (!cfg){
+      try { cfg = JSON.parse(localStorage.getItem(SITE_KEY) || "null"); } catch(e){}
+    }
+    applyStore(cfg);
+  }
+
+  function saveLocal(silent){
+    SETTINGS.savedAt = Date.now();
+    try {
+      localStorage.setItem(SITE_KEY, JSON.stringify(buildStore()));
+      if (!silent) toast("Guardado en este navegador");
+      return true;
+    } catch(e){
+      toast("Sin espacio: exporta el HTML o usa Supabase");
+      return false;
+    }
+  }
+
+  function buildStore(){
+    return {
+      v: 1,
+      savedAt: SETTINGS.savedAt || 0,
+      settings: SETTINGS,
+      i18n: I18N,
+      media: {slides: MEDIA.slides, gallery: MEDIA.gallery, catalog: MEDIA.catalog, extra: EXTRA}
+    };
+  }
+
+  /* ===================== SUPABASE ===================== */
+  function sbConf(){
+    var c = SETTINGS.supabase || {};
+    return (c.url && c.key) ? c : null;
+  }
+  function sbBase(){ return String(SETTINGS.supabase.url || "").replace(/\/+$/, ""); }
+  function sbHeaders(extra){
+    var h = {
+      "apikey": SETTINGS.supabase.key,
+      "Authorization": "Bearer " + SETTINGS.supabase.key
+    };
+    if (extra) Object.keys(extra).forEach(function(k){ h[k] = extra[k]; });
+    return h;
+  }
+  function sbTable(){ return encodeURIComponent(SETTINGS.supabase.table || "site_content"); }
+  function sbBucket(){ return encodeURIComponent(SETTINGS.supabase.bucket || "site-media"); }
+
+  function sbPull(){
+    var c = sbConf();
+    if (!c) return Promise.reject(new Error("Supabase sin configurar"));
+    var url = sbBase() + "/rest/v1/" + sbTable() + "?id=eq.main&select=data,updated_at";
+    return fetch(url, {headers: sbHeaders({Accept:"application/json"})}).then(function(r){
+      if (!r.ok) return r.text().then(function(t){
+        throw new Error("HTTP " + r.status + (t ? " · " + t.slice(0, 90) : ""));
+      });
+      return r.json();
+    }).then(function(arr){
+      return (arr && arr[0]) ? arr[0] : null;
+    });
+  }
+
+  function sbPush(){
+    var c = sbConf();
+    if (!c) return Promise.reject(new Error("Supabase sin configurar"));
+    var body = [{id:"main", data: buildStore(), updated_at: new Date().toISOString()}];
+    var url = sbBase() + "/rest/v1/" + sbTable();
+    return fetch(url, {
+      method: "POST",
+      headers: sbHeaders({
+        "Content-Type": "application/json",
+        "Prefer": "resolution=merge-duplicates,return=minimal"
+      }),
+      body: JSON.stringify(body)
+    }).then(function(r){
+      if (!r.ok) return r.text().then(function(t){
+        throw new Error("HTTP " + r.status + (t ? " · " + t.slice(0, 90) : ""));
+      });
+      return true;
+    });
+  }
+
+  function dataUrlToBlob(dataUrl){
+    var parts = String(dataUrl).split(",");
+    var mime = (parts[0].match(/data:([^;]+)/) || [])[1] || "image/jpeg";
+    var bin = atob(parts[1] || "");
+    var u8 = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+    return new Blob([u8], {type: mime});
+  }
+
+  function sbUpload(dataUrl, name){
+    var c = sbConf();
+    if (!c) return Promise.reject(new Error("Supabase sin configurar"));
+    return Promise.resolve().then(function(){
+      var blob = dataUrlToBlob(dataUrl);
+      var path = (name || "img") + "-" + Date.now() + "-" + Math.random().toString(36).slice(2, 6) + ".jpg";
+      var url = sbBase() + "/storage/v1/object/" + sbBucket() + "/" + path;
+      return fetch(url, {
+        method: "POST",
+        headers: sbHeaders({"Content-Type":"image/jpeg", "x-upsert":"true", "cache-control":"31536000"}),
+        body: blob
+      }).then(function(r){
+        if (!r.ok) return r.text().then(function(t){
+          throw new Error("Storage HTTP " + r.status + (t ? " · " + t.slice(0, 80) : ""));
+        });
+        return sbBase() + "/storage/v1/object/public/" + sbBucket() + "/" + path;
+      });
+    });
+  }
+
+  function sbStatus(state, msg){
+    var dot = document.getElementById("sbDot");
+    var txt = document.getElementById("sbMsg");
+    if (!dot || !txt) return;
+    dot.className = "sb-dot " + (state || "");
+    txt.textContent = msg || "";
+  }
+
+  function sbSync(){
+    if (!sbConf()) return;
+    sbStatus("wait", "Conectando con Supabase…");
+    sbPull().then(function(row){
+      var remoteTs = row ? (Date.parse(row.updated_at) || 0) : 0;
+      var localTs = SETTINGS.savedAt || 0;
+      if (row && row.data && remoteTs > localTs){
+        if ($("#adm") && $("#adm").classList.contains("open")){
+          sbStatus("ok", "Hay contenido remoto más reciente · pulsa «Traer de Supabase»");
+          return;
+        }
+        applyStore(row.data);
+        SETTINGS.savedAt = remoteTs;
+        renderAll();
+        setLang(lang);
+        sbStatus("ok", "Contenido cargado desde Supabase");
+      } else if (localTs > remoteTs){
+        sbPush().then(function(){ sbStatus("ok", "Subido desde este navegador"); })
+               .catch(function(e){ sbStatus("err", e.message); });
+      } else {
+        sbStatus("ok", "Sincronizado");
+      }
+    }).catch(function(e){
+      sbStatus("err", e.message);
+    });
+  }
+
+  var sbTimer = null;
+  function sbAuto(){
+    if (!sbConf() || !SETTINGS.supabase.auto) return;
+    clearTimeout(sbTimer);
+    sbTimer = setTimeout(function(){
+      saveLocal(true);
+      sbPush().then(function(){ sbStatus("ok", "Guardado en Supabase"); })
+             .catch(function(e){ sbStatus("err", e.message); });
+    }, 2200);
+  }
+
+  function storeImage(dataUrl, cb){
+    if (!sbConf()){
+      var k0 = "u" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+      EXTRA[k0] = dataUrl;
+      cb(k0);
+      return;
+    }
+    toast("Subiendo a Supabase…");
+    sbUpload(dataUrl, "img").then(function(pub){
+      var k = "u" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+      EXTRA[k] = pub;
+      cb(k);
+      toast("Imagen en Supabase Storage");
+      sbAuto();
+    }).catch(function(e){
+      var k2 = "u" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+      EXTRA[k2] = dataUrl;
+      cb(k2);
+      toast("Subida falló · guardada local");
+      console.warn(e);
+    });
+  }
+
+  function applyFab(){
+    var f = document.getElementById("admFab");
+    if (!f) return;
+    f.style.display = SETTINGS.showFab ? "flex" : "none";
+  }
+
   var $ = function(s, r){ return (r||document).querySelector(s); };
   var lang = CONFIG.defaultLang;
   var t = function(){ return I18N[lang]; };
@@ -1168,45 +1607,74 @@
     });
   }
   function waLink(msg){
-    return "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(msg);
+    return "https://wa.me/" + SETTINGS.whatsapp + "?text=" + encodeURIComponent(msg);
   }
   function photo(key, alt){
     return '<img src="' + PHOTOS[key] + '" alt="' + esc(alt||"") + '" decoding="async">';
   }
 
-  /* ===================== CAROUSEL ===================== */
+  /* ===================== MEDIA / CAROUSEL ===================== */
+  var EXTRA = {};                    // imagenes subidas (ref -> dataURL)
+  var MEDIA = {
+    slides:  ["barber","marbre","cafeteria","inmobiliaria","construccion"],
+    gallery: ["spa","comida","viajes","dentista"],
+    catalog: CATALOG.map(function(c){ return {id:c.id, type:c.type, url:c.url, img:"cat_"+c.id, name:""}; })
+  };
+
+  function imgSrc(ref){
+    if (!ref) return "";
+    var s = String(ref);
+    if (s.indexOf("data:") === 0 || /^https?:\/\//i.test(s)) return s;
+    return EXTRA[ref] || PHOTOS[ref] || CATPHOTOS[ref] || "";
+  }
+  function photoRef(ref, alt){
+    var src = imgSrc(ref);
+    if (!src) return "";
+    return '<img src="' + src + '" alt="' + esc(alt || "") + '" decoding="async">';
+  }
+
   var track = $("#track"), dotsBox = $("#dots"), carousel = $("#carousel");
   var current = 0, slides = [], dots = [];
-  var CAR = ["barber","marbre","cafeteria","inmobiliaria","construccion"];
-  var total = CAR.length;
 
-  CAR.forEach(function(key, i){
-    var el = document.createElement("div");
-    el.className = "slide";
-    el.innerHTML = photo(key, key) +
-      '<div class="cap"><div class="ct"></div><div class="cs"></div></div>';
-    track.appendChild(el);
-    slides.push(el);
-    var d = document.createElement("button");
-    d.className = "dot" + (i === 0 ? " on" : "");
-    d.type = "button";
-    d.setAttribute("aria-label", "Slide " + (i + 1));
-    d.addEventListener("click", function(){ goTo(i); resetAuto(); });
-    dotsBox.appendChild(d);
-    dots.push(d);
-  });
+  function buildCarousel(){
+    track.innerHTML = "";
+    dotsBox.innerHTML = "";
+    slides = []; dots = []; current = 0;
+    MEDIA.slides.forEach(function(ref, i){
+      var el = document.createElement("div");
+      el.className = "slide";
+      el.innerHTML = photoRef(ref, "slide " + (i + 1)) +
+        '<div class="cap"><div class="ct"></div><div class="cs"></div></div>';
+      track.appendChild(el);
+      slides.push(el);
+
+      var d = document.createElement("button");
+      d.className = "dot" + (i === 0 ? " on" : "");
+      d.type = "button";
+      d.setAttribute("aria-label", "Slide " + (i + 1));
+      d.addEventListener("click", function(){ goTo(i); resetAuto(); });
+      dotsBox.appendChild(d);
+      dots.push(d);
+    });
+    dotsBox.style.display = dots.length > 1 ? "flex" : "none";
+    $("#prev").style.display = $("#next").style.display = dots.length > 1 ? "flex" : "none";
+    caption();
+    goTo(0);
+  }
 
   function goTo(i){
+    var total = slides.length;
+    if (!total) return;
     current = (i + total) % total;
     track.style.transform = "translateX(-" + (current * 100) + "%)";
     dots.forEach(function(d, k){ d.classList.toggle("on", k === current); });
   }
   function caption(){
-    var s = t().slides;
+    var s = t().slides || [];
     slides.forEach(function(el, i){
-      var tt = s[i % s.length];
-      $(".ct", el).innerHTML = tt.t;
-      $(".cs", el).textContent = tt.s;
+      var tt = s[i] || {t:"", s:""};
+      $(".ct", el).innerHTML = tt.t || "";
+      $(".cs", el).textContent = tt.s || "";
     });
   }
   $("#next").addEventListener("click", function(){ goTo(current + 1); resetAuto(); });
@@ -1235,14 +1703,41 @@
     startAuto();
   }, {passive:true});
 
-  /* ===================== GALLERY / SOCIALS ===================== */
+  /* ===================== VIDEO ===================== */
+  function renderVideo(){
+    var v = SETTINGS.video || {on:false};
+    var box = $("#videoBlock");
+    if (!box) return;
+    var url = (v.url || "").trim();
+    if (!v.on || !url){ box.hidden = true; box.innerHTML = ""; return; }
+    var html = "";
+    var yt = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([\w-]{6,})/);
+    var vm = url.match(/vimeo\.com\/(\d+)/);
+    if (yt){
+      html = '<iframe src="https://www.youtube-nocookie.com/embed/' + yt[1] + '" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>';
+    } else if (vm){
+      html = '<iframe src="https://player.vimeo.com/video/' + vm[1] + '" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>';
+    } else if (/\.(mp4|webm|ogg)(\?|$)/i.test(url)){
+      html = '<video src="' + esc(url) + '" controls playsinline preload="metadata"></video>';
+    } else {
+      html = '<iframe src="' + esc(url) + '" allowfullscreen loading="lazy"></iframe>';
+    }
+    var d = t();
+    box.innerHTML = '<div class="video-wrap">' + html + '</div>' +
+      (v.title || (d.videoTitle) ? '<div class="video-cap"><b>' + esc(v.title || d.videoTitle || "") + '</b><span>' + esc(v.sub || "") + '</span></div>' : "");
+    box.hidden = false;
+  }
+
+  /* ===================== GALLERY ===================== */
   var gallery = $("#gallery");
-  var GAL = ["spa","comida","viajes","dentista"];
-  GAL.forEach(function(key){
-    var f = document.createElement("figure");
-    f.innerHTML = photo(key, key) + "<figcaption></figcaption>";
-    gallery.appendChild(f);
-  });
+  function buildGallery(){
+    gallery.innerHTML = "";
+    MEDIA.gallery.forEach(function(ref, i){
+      var f = document.createElement("figure");
+      f.innerHTML = (photoRef(ref, "gallery " + (i + 1)) || "") + "<figcaption></figcaption>";
+      gallery.appendChild(f);
+    });
+  }
 
   var ICONS = {
     site: '<svg class="ic" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm6.9 6h-2.9a15.6 15.6 0 0 0-1.3-3.6A8 8 0 0 1 18.9 8zM12 4.1c.8 1 1.4 2.4 1.8 3.9h-3.6c.4-1.5 1-2.9 1.8-3.9zM4.3 14a8 8 0 0 1 0-4h3.2a17 17 0 0 0 0 4H4.3zm.8 2h2.9c.3 1.3.8 2.5 1.3 3.6A8 8 0 0 1 5.1 16zm2.9-8H5.1a8 8 0 0 1 4.2-3.6C8.8 5.5 8.3 6.7 8 8zM12 19.9c-.8-1-1.4-2.4-1.8-3.9h3.6c-.4 1.5-1 2.9-1.8 3.9zM14.2 14H9.8a15 15 0 0 1 0-4h4.4a15 15 0 0 1 0 4zm.5 5.6c.5-1.1 1-2.3 1.3-3.6h2.9a8 8 0 0 1-4.2 3.6zM16.5 14a17 17 0 0 0 0-4h3.2a8 8 0 0 1 0 4h-3.2z"/></svg>',
@@ -1252,18 +1747,19 @@
   };
   var OUT = '<svg class="out" viewBox="0 0 24 24"><path d="M14 3v2h3.6l-8.3 8.3 1.4 1.4L19 6.4V10h2V3h-7zM5 5h5v2H7v10h10v-3h2v5H5V5z"/></svg>';
 
-  var LINKS = [
-    ["site", CONFIG.site],
-    ["whatsapp", "https://wa.me/" + CONFIG.whatsapp],
-    ["mail", "mailto:" + CONFIG.email]
-  ];
+  var LINKS = [["site"],["whatsapp"],["mail"]];
+  function linkHref(k){
+    if (k === "site") return SETTINGS.site || "#";
+    if (k === "whatsapp") return "https://wa.me/" + SETTINGS.whatsapp;
+    return "mailto:" + SETTINGS.email;
+  }
   var socials = $("#socials");
   function buildSocials(){
     socials.innerHTML = "";
     LINKS.forEach(function(p){
       var a = document.createElement("a");
       a.className = "sbtn";
-      a.href = p[1];
+      a.href = linkHref(p[0]);
       a.target = "_blank";
       a.rel = "noopener";
       a.innerHTML = ICONS[p[0]] + "<span></span>" + OUT;
@@ -1274,7 +1770,8 @@
   function paintSocials(){
     var kids = socials.children;
     for (var i = 0; i < kids.length; i++){
-      $("span", kids[i]).textContent = t().social[LINKS[i][0]];
+      var k = LINKS[i][0];
+      $("span", kids[i]).textContent = k === "mail" ? SETTINGS.email : t().social[k];
     }
   }
 
@@ -1282,7 +1779,7 @@
   function ticks(arr){
     return '<ul class="ticks">' + arr.map(function(x){ return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>";
   }
-  function paintPanels(){
+  function paintPanels(skipCat){
     var d = t();
     $("#i-about-title").textContent = d.aboutTitle;
     $("#i-about-body").innerHTML =
@@ -1319,7 +1816,7 @@
       return '<span class="chip">' + esc(z) + "</span>";
     }).join("");
 
-    paintCatalog();
+    if (!skipCat) paintCatalog();
 
     var caps = gallery.querySelectorAll("figcaption");
     for (var i = 0; i < caps.length; i++) caps[i].textContent = d.gallery[i] || "";
@@ -1337,21 +1834,54 @@
     }
   }
 
+  function applySettings(){
+    var tel = $("#q-call");
+    if (tel) tel.setAttribute("href", "tel:" + (SETTINGS.phone || "").replace(/[^+\d]/g, ""));
+    var hello = waLink(t().chat.waGreeting + "\n\nweb.mahjoub.click");
+    if ($("#q-wa")) $("#q-wa").setAttribute("href", hello);
+    if ($("#cta")) $("#cta").setAttribute("href", hello);
+    if ($("#socials").children.length) buildSocials();
+  }
+
+  function renderAll(){
+    applySettings();
+    buildCarousel();
+    buildGallery();
+    paintPanels();
+    paintSocials();
+    renderVideo();
+    paintAvatar();
+  }
+
+  function refreshText(){
+    var d = t();
+    $("#i-name").textContent = SETTINGS.name || "Mahjoub.click";
+    $("#i-tagline").innerHTML = d.tagline;
+    $("#i-desc").textContent = d.desc;
+    $("#i-cta").textContent = d.cta;
+    $("#i-foot").innerHTML = d.foot;
+    paintPanels(true);
+    caption();
+    paintSocials();
+  }
+
   function paintCatalog(){
     var d = t();
     $("#i-cat-title").textContent = d.catTitle;
     $("#i-cat-sub").innerHTML = esc(d.catSub) + ' <span class="cat-count">' +
-      CATALOG.length + " " + esc(d.catCount) + "</span>";
+      MEDIA.catalog.length + " " + esc(d.catCount) + "</span>";
 
-    $("#catalogGrid").innerHTML = CATALOG.map(function(c){
-      return '<a class="cat-card" data-type="' + c.type + '" href="' + c.url + '" target="_blank" rel="noopener">' +
-        '<img src="' + CATPHOTOS[c.id] + '" alt="' + esc(d.catalog[c.id]) + '" loading="lazy" decoding="async">' +
-        '<span class="cat-name">' + esc(d.catalog[c.id]) + "</span>" +
+    $("#catalogGrid").innerHTML = MEDIA.catalog.map(function(c){
+      var nm = (d.catalog && d.catalog[c.id]) || c.name || c.id;
+      var src = imgSrc(c.img);
+      return '<a class="cat-card" data-type="' + c.type + '" href="' + esc(c.url) + '" target="_blank" rel="noopener">' +
+        (src ? '<img src="' + src + '" alt="' + esc(nm) + '" loading="lazy" decoding="async">' : "") +
+        '<span class="cat-name">' + esc(nm) + "</span>" +
         '<span class="cat-view">' + esc(d.catView) + "</span></a>";
     }).join("");
 
-    var counts = {all: CATALOG.length};
-    CATALOG.forEach(function(c){ counts[c.type] = (counts[c.type] || 0) + 1; });
+    var counts = {all: MEDIA.catalog.length};
+    MEDIA.catalog.forEach(function(c){ counts[c.type] = (counts[c.type] || 0) + 1; });
 
     var box = $("#catFilter");
     box.innerHTML = CAT_ORDER.map(function(k){
@@ -1389,14 +1919,17 @@
       b.classList.toggle("active", b.getAttribute("data-lang") === l);
     });
 
+    $("#i-name").textContent = SETTINGS.name || "Mahjoub.click";
     $("#i-tagline").innerHTML = d.tagline;
     $("#i-desc").textContent = d.desc;
     $("#i-cta").textContent = d.cta;
     $("#i-foot").innerHTML = d.foot;
 
+    if (!slides.length) buildCarousel(); else caption();
+    if (!gallery.children.length) buildGallery();
     paintPanels();
-    caption();
     paintSocials();
+    renderVideo();
 
     $("#chatName").textContent = d.chat.name;
     $("#i-online").textContent = d.chat.online;
@@ -1669,23 +2202,650 @@
     if (e.key === "Escape" && overlay.classList.contains("open")) closeChat();
   });
 
-  function boot(){
-    if (CONFIG.avatarUrl){
-      $("#avatar").innerHTML = '<img src="' + CONFIG.avatarUrl + '" alt="Mahjoub.click">';
+  function paintAvatar(){
+    var src = imgSrc(SETTINGS.avatar);
+    var av = $("#avatar");
+    if (src){
+      av.innerHTML = '<img src="' + src + '" alt="' + esc(SETTINGS.name || "") + '">';
+    } else if (!av.querySelector(".mono")){
+      av.innerHTML = '<span class="mono">M</span><i class="coin"></i>';
     }
-    $("#q-call").setAttribute("href", "tel:" + CONFIG.phone.replace(/\s/g, ""));
+  }
+
+  function boot(){
+    applyFab();
+    setTimeout(paintAvatar, 0);
+    $("#q-call").setAttribute("href", "tel:" + (SETTINGS.phone || "").replace(/[^+\d]/g, ""));
     buildSocials();
+    buildCarousel();
+    buildGallery();
     setLang(lang);
     goTo(0);
     startAuto();
   }
 
+  loadStore();
+
   try {
     var saved = localStorage.getItem("mahjoub-lang");
     if (saved && I18N[saved]) lang = saved;
-  } catch(e){}
+    else if (SETTINGS.defaultLang && I18N[SETTINGS.defaultLang]) lang = SETTINGS.defaultLang;
+  } catch(e){ if (SETTINGS.defaultLang && I18N[SETTINGS.defaultLang]) lang = SETTINGS.defaultLang; }
+
+    /* ===================== ADMIN PANEL ===================== */
+  var SB_SQL = [
+    "-- 1) Tabla de contenido",
+    "create table if not exists public.site_content (",
+    "  id text primary key,",
+    "  data jsonb not null,",
+    "  updated_at timestamptz not null default now()",
+    ");",
+    "alter table public.site_content enable row level security;",
+    "drop policy if exists \"sc_read\" on public.site_content;",
+    "drop policy if exists \"sc_insert\" on public.site_content;",
+    "drop policy if exists \"sc_update\" on public.site_content;",
+    "create policy \"sc_read\" on public.site_content for select using (true);",
+    "create policy \"sc_insert\" on public.site_content for insert with check (true);",
+    "create policy \"sc_update\" on public.site_content for update using (true) with check (true);",
+    "",
+    "-- 2) Bucket publico para imagenes",
+    "insert into storage.buckets (id, name, public)",
+    "values ('site-media','site-media', true)",
+    "on conflict (id) do nothing;",
+    "drop policy if exists \"media_read\" on storage.objects;",
+    "drop policy if exists \"media_write\" on storage.objects;",
+    "create policy \"media_read\" on storage.objects for select",
+    "  using (bucket_id = 'site-media');",
+    "create policy \"media_write\" on storage.objects for insert",
+    "  with check (bucket_id = 'site-media');",
+    "",
+    "-- 3) (opcional) permitir sobrescribir",
+    "drop policy if exists \"media_upd\" on storage.objects;",
+    "create policy \"media_upd\" on storage.objects for update",
+    "  using (bucket_id = 'site-media');"
+  ].join("\n");
+
+  var admTab = "perfil";
+  var admLang = lang;
+  var ADM_TABS = [["perfil","Perfil"],["secciones","Secciones"],["carrusel","Carrusel"],["media","Catálogo"],["planes","Planes"],["ajustes","Ajustes"],["supabase","Supabase"]];
+
+  function getRoot(k){ return k === "i18n" ? I18N : (k === "settings" ? SETTINGS : MEDIA); }
+  function resolvePath(path){
+    var ks = path.split("."), o = getRoot(ks[0]);
+    for (var i = 1; i < ks.length; i++){
+      if (o == null) return undefined;
+      o = o[ks[i]];
+    }
+    return o;
+  }
+  function setPath(path, val){
+    var ks = path.split("."), o = getRoot(ks[0]);
+    for (var i = 1; i < ks.length - 1; i++){
+      if (o[ks[i]] == null) o[ks[i]] = {};
+      o = o[ks[i]];
+    }
+    o[ks[ks.length - 1]] = val;
+  }
+
+  function fld(label, path, opts){
+    opts = opts || {};
+    var v = resolvePath(path);
+    if (opts.list) v = (v || []).join("\n");
+    var val = esc(v == null ? "" : v);
+    var attrs = 'data-p="' + path + '"' + (opts.list ? ' data-list="1"' : "");
+    var inner = opts.ta
+      ? '<textarea rows="' + (opts.rows || 3) + '" ' + attrs + '>' + val + "</textarea>"
+      : '<input type="' + (opts.type || "text") + '" ' + attrs + ' value="' + val + '"' +
+        (opts.ph ? ' placeholder="' + esc(opts.ph) + '"' : "") + ">";
+    return '<label class="adm-f"><span>' + esc(label) + "</span>" + inner + "</label>";
+  }
+  function chk(label, path){
+    var v = !!resolvePath(path);
+    return '<label class="adm-f"><span>' + esc(label) + '</span><input type="checkbox" data-check="' + path + '"' + (v ? " checked" : "") + "></label>";
+  }
+  function h4(txt){ return '<div class="adm-h">' + esc(txt) + "</div>"; }
+  function thumb(src, fallback){
+    var s = src ? imgSrc(src) : "";
+    return '<div class="adm-thumb">' + (s ? '<img src="' + s + '" alt="">' : "<span>" + esc(fallback || "sin imagen") + "</span>") + "</div>";
+  }
+
+  var admTimer = null;
+  function schedule(kind){
+    if (!kind) return;
+    clearTimeout(admTimer);
+    admTimer = setTimeout(function(){
+      if (kind === "text") refreshText();
+      else renderAll();
+      sbAuto();
+    }, 330);
+  }
+  function bindFields(scope, kind){
+    Array.prototype.forEach.call(scope.querySelectorAll("[data-p]"), function(el){
+      var evt = (el.tagName === "SELECT") ? "change" : "input";
+      el.addEventListener(evt, function(){
+        var v = el.value;
+        if (el.getAttribute("data-list")){
+          v = v.split("\n").map(function(x){ return x.trim(); }).filter(Boolean);
+        }
+        setPath(el.getAttribute("data-p"), v);
+        if (el.type === "color") applyColors();
+        schedule(kind);
+      });
+    });
+    Array.prototype.forEach.call(scope.querySelectorAll("[data-check]"), function(el){
+      el.addEventListener("change", function(){
+        setPath(el.getAttribute("data-check"), el.checked);
+        if (el.getAttribute("data-check") === "settings.showFab") applyFab();
+        schedule(kind);
+      });
+    });
+  }
+
+  function pickImage(cb){
+    var inp = document.createElement("input");
+    inp.type = "file";
+    inp.accept = "image/*";
+    inp.onchange = function(){
+      var f = inp.files && inp.files[0];
+      if (!f) return;
+      var r = new FileReader();
+      r.onload = function(){
+        var im = new Image();
+        im.onload = function(){
+          var max = 1400, w = im.width, h = im.height;
+          if (w > max){ h = Math.round(h * max / w); w = max; }
+          var c = document.createElement("canvas");
+          c.width = w; c.height = h;
+          var ctx = c.getContext("2d");
+          ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, w, h);
+          ctx.drawImage(im, 0, 0, w, h);
+          cb(c.toDataURL("image/jpeg", 0.82));
+        };
+        im.src = r.result;
+      };
+      r.readAsDataURL(f);
+    };
+    inp.click();
+  }
+  function uid(){ return "u" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5); }
+
+  function renderAdm(){
+    var L = admLang, d = I18N[L] || {};
+    var html = "";
+
+    if (admTab === "perfil"){
+      html += h4("Identidad (global)");
+      html += fld("Nombre del sitio", "settings.name");
+      html += '<div class="adm-item">' + thumb(SETTINGS.avatar, "M") +
+        '<div class="adm-item-body"><label class="adm-f"><span>Foto de perfil</span></label>' +
+        '<div class="adm-tools"><button class="adm-mini" data-av="pick">Subir imagen</button>' +
+        '<button class="adm-mini del" data-av="del">Quitar</button></div></div></div>';
+      html += h4("Textos del perfil · " + L.toUpperCase());
+      html += fld("Tagline", "i18n." + L + ".tagline");
+      html += fld("Descripción", "i18n." + L + ".desc", {ta:1, rows:4});
+      html += h4("Llamada a la acción");
+      html += fld("Texto del botón verde", "i18n." + L + ".cta");
+      html += fld("Pie de página", "i18n." + L + ".foot");
+    }
+
+    if (admTab === "secciones"){
+      html += h4("Acordeón «Sobre»");
+      html += fld("Título", "i18n." + L + ".aboutTitle");
+      html += fld("Introducción", "i18n." + L + ".intro", {ta:1, rows:4});
+      html += fld("Servicios (uno por línea)", "i18n." + L + ".services", {ta:1, rows:7, list:1});
+      html += fld("Compromisos (uno por línea)", "i18n." + L + ".commit", {ta:1, rows:5, list:1});
+      html += fld("Testimonio", "i18n." + L + ".quote", {ta:1, rows:3});
+      html += fld("Autor del testimonio", "i18n." + L + ".quoteBy");
+      html += h4("Títulos de los desplegables");
+      html += fld("Portfolio", "i18n." + L + ".inspTitle");
+      html += fld("Servicios y tarifas", "i18n." + L + ".matTitle");
+      html += fld("Zona de trabajo", "i18n." + L + ".zoneTitle");
+      html += fld("Texto de zona", "i18n." + L + ".zoneSub", {ta:1, rows:2});
+      html += fld("Sectores / ciudades (una por línea)", "i18n." + L + ".zones", {ta:1, rows:6, list:1});
+      html += fld("Catálogo de sectores", "i18n." + L + ".catTitle");
+      html += fld("Subtítulo del catálogo", "i18n." + L + ".catSub", {ta:1, rows:2});
+    }
+
+    if (admTab === "carrusel"){
+      html += h4("Diapositivas · " + MEDIA.slides.length);
+      MEDIA.slides.forEach(function(ref, i){
+        var s = (d.slides && d.slides[i]) || {t:"", s:""};
+        html += '<div class="adm-item">' + thumb(ref, "slide") +
+          '<div class="adm-item-body">' +
+          fld("Título", "i18n." + L + ".slides." + i + ".t") +
+          fld("Subtítulo", "i18n." + L + ".slides." + i + ".s") +
+          '<div class="adm-tools">' +
+          '<button class="adm-mini" data-slide-img="' + i + '">Imagen</button>' +
+          '<button class="adm-mini" data-slide-up="' + i + '">↑</button>' +
+          '<button class="adm-mini" data-slide-dn="' + i + '">↓</button>' +
+          '<button class="adm-mini del" data-slide-del="' + i + '">Eliminar</button>' +
+          "</div></div></div>";
+      });
+      html += '<button class="adm-add" data-add="slide">+ Añadir diapositiva</button>';
+      html += h4("Vídeo");
+      html += chk("Mostrar bloque de vídeo", "settings.video.on");
+      html += fld("URL (YouTube, Vimeo o MP4)", "settings.video.url", {ph:"https://www.youtube.com/watch?v=..."});
+      html += fld("Título del vídeo", "settings.video.title");
+      html += fld("Subtítulo", "settings.video.sub");
+      html += '<p class="adm-note">Se muestra como bloque 16:9 debajo del carrusel.</p>';
+    }
+
+    if (admTab === "media"){
+      html += h4("Galería del portfolio · " + MEDIA.gallery.length);
+      MEDIA.gallery.forEach(function(ref, i){
+        html += '<div class="adm-item">' + thumb(ref, "foto") +
+          '<div class="adm-item-body">' +
+          fld("Pie de foto", "i18n." + L + ".gallery." + i) +
+          '<div class="adm-tools">' +
+          '<button class="adm-mini" data-gal-img="' + i + '">Imagen</button>' +
+          '<button class="adm-mini del" data-gal-del="' + i + '">Eliminar</button>' +
+          "</div></div></div>";
+      });
+      html += '<button class="adm-add" data-add="gal">+ Añadir imagen</button>';
+
+      html += h4("Catálogo de sectores · " + MEDIA.catalog.length);
+      MEDIA.catalog.forEach(function(c, i){
+        var nm = (d.catalog && d.catalog[c.id]) || c.name || "";
+        html += '<div class="adm-item">' + thumb(c.img, "sin foto") +
+          '<div class="adm-item-body">' +
+          fld("Nombre", "i18n." + L + ".catalog." + c.id) +
+          fld("Enlace del proyecto", "media.catalog." + i + ".url", {ph:"https://"}) +
+          '<label class="adm-f"><span>Tipo de negocio</span><select class="adm-select" data-cat-type="' + i + '">' +
+          ["restauracion","construccion","servicios","salud"].map(function(k){
+            return '<option value="' + k + '"' + (c.type === k ? " selected" : "") + ">" +
+              esc((d.catFilters && d.catFilters[k]) || k) + "</option>";
+          }).join("") + "</select></label>" +
+          '<div class="adm-tools">' +
+          '<button class="adm-mini" data-cat-img="' + i + '">Imagen</button>' +
+          '<button class="adm-mini del" data-cat-del="' + i + '">Eliminar</button>' +
+          "</div></div></div>";
+      });
+      html += '<button class="adm-add" data-add="cat">+ Añadir sector</button>';
+    }
+
+    if (admTab === "planes"){
+      html += fld("Nota bajo los planes", "i18n." + L + ".plansNote", {ta:1, rows:3});
+      (d.plans || []).forEach(function(p, i){
+        html += '<div class="adm-item" style="display:block">' +
+          '<div class="adm-row">' + fld("Nombre", "i18n." + L + ".plans." + i + ".name") +
+          fld("Precio", "i18n." + L + ".plans." + i + ".price") + "</div>" +
+          '<div class="adm-row">' + fld("Moneda", "i18n." + L + ".plans." + i + ".unit") +
+          fld("Periodo", "i18n." + L + ".plans." + i + ".per") + "</div>" +
+          fld("Descripción", "i18n." + L + ".plans." + i + ".desc", {ta:1, rows:2}) +
+          fld("Incluye (una por línea)", "i18n." + L + ".plans." + i + ".feats", {ta:1, rows:6, list:1}) +
+          fld("Etiqueta (badge)", "i18n." + L + ".plans." + i + ".badge", {ph:"Más popular"}) +
+          chk("Destacado", "i18n." + L + ".plans." + i + ".best") +
+          "</div>";
+      });
+      html += '<p class="adm-note">Los planes se editan por idioma. Precios y textos son orientativos.</p>';
+    }
+
+    if (admTab === "ajustes"){
+      html += h4("Contacto y enlaces");
+      html += fld("Teléfono", "settings.phone");
+      html += fld("WhatsApp (solo dígitos)", "settings.whatsapp");
+      html += fld("Email", "settings.email");
+      html += fld("Web", "settings.site");
+      html += h4("Colores");
+      html += '<div class="adm-row">' + fld("Principal", "settings.colors.p1", {type:"color"}) +
+        fld("Oscuro", "settings.colors.p2", {type:"color"}) + "</div>";
+      html += '<div class="adm-row">' + fld("Claro", "settings.colors.p3", {type:"color"}) +
+        fld("Fondo", "settings.colors.bg", {type:"color"}) + "</div>";
+      html += '<div class="adm-row">' + fld("CTA WhatsApp", "settings.colors.wa", {type:"color"}) +
+        fld("Texto", "settings.colors.ink", {type:"color"}) + "</div>";
+      html += '<button class="adm-add" data-colors="reset">Volver a los colores originales</button>';
+      html += h4("Acceso al panel");
+      html += chk("Mostrar botón flotante del panel", "settings.showFab");
+      html += '<p class="adm-note">Accesos discretos: 4 toques seguidos en el logo, Ctrl + Shift + A, o añade <b>#admin</b> a la URL.</p>';
+      html += h4("Idioma y seguridad");
+      html += '<label class="adm-f"><span>Idioma por defecto</span><select class="adm-select" data-default-lang>' +
+        ["es","fr","en","ar"].map(function(k){
+          return '<option value="' + k + '"' + (SETTINGS.defaultLang === k ? " selected" : "") + ">" + k.toUpperCase() + "</option>";
+        }).join("") + "</select></label>";
+      html += fld("PIN del panel", "settings.pin", {max:12});
+      html += '<p class="adm-note">El PIN es una barrera básica: los datos se guardan en este navegador.</p>';
+      html += h4("Datos");
+      html += '<button class="adm-add" data-io="json">Exportar contenido (JSON)</button>';
+      html += '<button class="adm-add" data-io="html" style="margin-top:8px">Exportar web con cambios (HTML)</button>';
+      html += '<p class="adm-note">Exporta el HTML cuando el contenido esté listo y súbelo a tu hosting: así los cambios los verán todos los visitantes.</p>';
+    }
+
+    if (admTab === "supabase"){
+      var sb = SETTINGS.supabase || {};
+      html += '<div class="sb-state"><i class="sb-dot" id="sbDot"></i><span id="sbMsg">Sin comprobar la conexión</span></div>';
+      html += fld("Project URL", "settings.supabase.url", {ph:"https://xxxx.supabase.co"});
+      html += '<label class="adm-f"><span>Anon public key</span>' +
+        '<input type="password" data-p="settings.supabase.key" value="' + esc(sb.key || "") + '" placeholder="eyJhbGciOi..." autocomplete="off"></label>';
+      html += '<div class="adm-row">' + fld("Tabla", "settings.supabase.table", {ph:"site_content"}) +
+        fld("Bucket", "settings.supabase.bucket", {ph:"site-media"}) + "</div>";
+      html += chk("Sincronizar automáticamente al guardar", "settings.supabase.auto");
+      html += '<div class="sb-actions">' +
+        '<button class="adm-mini" data-sb="test">Probar conexión</button>' +
+        '<button class="adm-mini" data-sb="pull">Traer de Supabase</button>' +
+        '<button class="adm-mini" data-sb="push">Subir ahora</button>' +
+        '<button class="adm-mini del" data-sb="off">Desconectar</button></div>';
+      html += '<p class="adm-note">Con Supabase conectado, las imágenes se suben a Storage y el contenido se guarda en la tabla. Así los cambios se ven en todos los dispositivos.</p>';
+      html += h4("1. Ejecuta esto en Supabase → SQL Editor");
+      html += '<textarea class="sb-sql" id="sbSql" readonly rows="14"></textarea>';
+      html += '<button class="adm-mini" data-sb="copy" style="width:100%;height:32px;margin-top:6px">Copiar SQL</button>';
+      html += h4("2. Ajustes de seguridad");
+      html += '<p class="adm-note">El SQL permite lectura pública y escritura con la anon key (suficiente para una tarjeta de contacto). Si quieres bloquear la escritura, usa Supabase Auth o una función Edge con service role.</p>';
+    }
+
+    var box = $("#admBody");
+    box.innerHTML = html;
+    if (admTab === "supabase"){
+      var ta = box.querySelector("#sbSql");
+      if (ta) ta.value = SB_SQL;
+      bindFields(box, "");
+    } else {
+      bindFields(box, admTab === "planes" || admTab === "secciones" || admTab === "perfil" ? "text" : "full");
+    }
+    bindAdmActions(box);
+    bindSb(box);
+    box.scrollTop = 0;
+  }
+
+  function bindAdmActions(scope){
+    function on(sel, ev, fn){
+      Array.prototype.forEach.call(scope.querySelectorAll(sel), function(el){
+        el.addEventListener(ev, function(){ fn(el); });
+      });
+    }
+    on("[data-av=pick]","click",function(){ pickImage(function(d){ storeImage(d, function(ref){ SETTINGS.avatar = ref; renderAll(); renderAdm(); }); }); });
+    on("[data-av=del]","click",function(){ SETTINGS.avatar = ""; renderAll(); renderAdm(); });
+
+    on("[data-slide-img]","click",function(el){
+      var i = +el.getAttribute("data-slide-img");
+      pickImage(function(d){ storeImage(d, function(ref){ MEDIA.slides[i] = ref; renderAll(); renderAdm(); }); });
+    });
+    on("[data-slide-up]","click",function(el){
+      var i = +el.getAttribute("data-slide-up");
+      if (i > 0) moveItem(i, i - 1);
+    });
+    on("[data-slide-dn]","click",function(el){
+      var i = +el.getAttribute("data-slide-dn");
+      if (i < MEDIA.slides.length - 1) moveItem(i, i + 1);
+    });
+    on("[data-slide-del]","click",function(el){
+      var i = +el.getAttribute("data-slide-del");
+      if (MEDIA.slides.length <= 1) { toast("Debe quedar al menos una"); return; }
+      MEDIA.slides.splice(i, 1);
+      ["es","fr","en","ar"].forEach(function(l){ if (I18N[l].slides) I18N[l].slides.splice(i, 1); });
+      renderAll(); renderAdm();
+    });
+    on("[data-add=slide]","click",function(){
+      MEDIA.slides.push("");
+      ["es","fr","en","ar"].forEach(function(l){
+        I18N[l].slides = I18N[l].slides || [];
+        I18N[l].slides.push({t:"Nueva diapositiva", s:""});
+      });
+      renderAll(); renderAdm();
+    });
+
+    on("[data-gal-img]","click",function(el){
+      var i = +el.getAttribute("data-gal-img");
+      pickImage(function(d){ storeImage(d, function(ref){ MEDIA.gallery[i] = ref; renderAll(); renderAdm(); }); });
+    });
+    on("[data-gal-del]","click",function(el){
+      var i = +el.getAttribute("data-gal-del");
+      MEDIA.gallery.splice(i, 1);
+      ["es","fr","en","ar"].forEach(function(l){ if (I18N[l].gallery) I18N[l].gallery.splice(i, 1); });
+      renderAll(); renderAdm();
+    });
+    on("[data-add=gal]","click",function(){
+      MEDIA.gallery.push("");
+      ["es","fr","en","ar"].forEach(function(l){
+        I18N[l].gallery = I18N[l].gallery || [];
+        I18N[l].gallery.push("Nueva imagen");
+      });
+      renderAll(); renderAdm();
+    });
+
+    on("[data-cat-img]","click",function(el){
+      var i = +el.getAttribute("data-cat-img");
+      pickImage(function(d){ storeImage(d, function(ref){ MEDIA.catalog[i].img = ref; renderAll(); renderAdm(); }); });
+    });
+    on("[data-cat-del]","click",function(el){
+      var i = +el.getAttribute("data-cat-del");
+      var id = MEDIA.catalog[i].id;
+      MEDIA.catalog.splice(i, 1);
+      ["es","fr","en","ar"].forEach(function(l){ if (I18N[l].catalog) delete I18N[l].catalog[id]; });
+      renderAll(); renderAdm();
+    });
+    on("[data-add=cat]","click",function(){
+      var id = "c" + uid();
+      MEDIA.catalog.push({id:id, type:"servicios", url:"", img:"", name:"Nuevo sector"});
+      ["es","fr","en","ar"].forEach(function(l){
+        I18N[l].catalog = I18N[l].catalog || {};
+        I18N[l].catalog[id] = "Nuevo sector";
+      });
+      renderAll(); renderAdm();
+    });
+    on("[data-cat-type]","change",function(el){
+      var i = +el.getAttribute("data-cat-type");
+      MEDIA.catalog[i].type = el.value;
+      renderAll();
+    });
+    on("[data-colors=reset]","click",function(){
+      SETTINGS.colors = {p1:"#6113ad", p2:"#4a0d82", p3:"#7a2bc4", bg:"#f4f5fb", wa:"#25d366", ink:"#12121a"};
+      applyColors(); renderAdm();
+    });
+    on("[data-default-lang]","change",function(el){
+      SETTINGS.defaultLang = el.value; lang = el.value; setLang(el.value);
+    });
+    on("[data-io=json]","click",function(){ exportJSON(); });
+    on("[data-io=html]","click",function(){ exportHTML(); });
+  }
+
+  function bindSb(scope){
+    function on(sel, fn){
+      Array.prototype.forEach.call(scope.querySelectorAll(sel), function(el){
+        el.addEventListener("click", function(){ fn(el); });
+      });
+    }
+    on('[data-sb="test"]', function(){
+      if (!sbConf()){ sbStatus("err", "Introduce la URL y la anon key"); return; }
+      sbStatus("wait", "Probando…");
+      sbPull().then(function(row){
+        return sbPush().then(function(){
+          sbStatus("ok", row ? "Conexión correcta · contenido sincronizado" : "Conexión correcta · tabla creada");
+        });
+      }).catch(function(e){ sbStatus("err", e.message); });
+    });
+    on('[data-sb="pull"]', function(){
+      if (!sbConf()){ sbStatus("err", "Supabase sin configurar"); return; }
+      sbStatus("wait", "Descargando…");
+      sbPull().then(function(row){
+        if (!row || !row.data){ sbStatus("err", "No hay contenido guardado aún"); return; }
+        applyStore(row.data);
+        SETTINGS.savedAt = Date.parse(row.updated_at) || Date.now();
+        saveLocal(true);
+        renderAll(); setLang(lang); renderAdmShell();
+        sbStatus("ok", "Contenido restaurado desde Supabase");
+        toast("Contenido descargado");
+      }).catch(function(e){ sbStatus("err", e.message); });
+    });
+    on('[data-sb="push"]', function(){
+      if (!sbConf()){ sbStatus("err", "Supabase sin configurar"); return; }
+      sbStatus("wait", "Subiendo…");
+      saveLocal(true);
+      sbPush().then(function(){
+        sbStatus("ok", "Contenido e imágenes subidos");
+        toast("Subido a Supabase");
+      }).catch(function(e){ sbStatus("err", e.message); });
+    });
+    on('[data-sb="off"]', function(){
+      SETTINGS.supabase = {url:"", key:"", table:"site_content", bucket:"site-media", auto:true};
+      saveLocal(true); renderAdm();
+    });
+    on('[data-sb="copy"]', function(){
+      var ta = scope.querySelector("#sbSql");
+      if (!ta) return;
+      ta.select();
+      var done = false;
+      if (navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(ta.value).then(function(){ toast("SQL copiado"); }).catch(function(){});
+        done = true;
+      }
+      if (!done){
+        try { document.execCommand("copy"); toast("SQL copiado"); } catch(e){}
+      }
+    });
+  }
+
+  function moveItem(from, to){
+    function mv(arr){
+      if (!arr) return;
+      var x = arr.splice(from, 1)[0];
+      arr.splice(to, 0, x);
+    }
+    mv(MEDIA.slides);
+    ["es","fr","en","ar"].forEach(function(l){ mv(I18N[l].slides); });
+    renderAll(); renderAdm();
+  }
+
+  function toast(msg){
+    var el = $("#admToast");
+    el.textContent = msg;
+    el.classList.add("on");
+    clearTimeout(el._t);
+    el._t = setTimeout(function(){ el.classList.remove("on"); }, 2200);
+  }
+
+  function renderAdmShell(){
+    var bar = $("#admLangBar");
+    bar.innerHTML = ["es","fr","en","ar"].map(function(k){
+      return '<button data-al="' + k + '" class="' + (k === admLang ? "on" : "") + '">' + k.toUpperCase() + "</button>";
+    }).join("");
+    Array.prototype.forEach.call(bar.querySelectorAll("button"), function(b){
+      b.addEventListener("click", function(){
+        admLang = b.getAttribute("data-al");
+        if (lang !== admLang) setLang(admLang);
+        renderAdmShell();
+      });
+    });
+    $("#admTabs").innerHTML = ADM_TABS.map(function(t){
+      return '<button data-tab="' + t[0] + '" class="' + (t[0] === admTab ? "on" : "") + '">' + t[1] + "</button>";
+    }).join("");
+    Array.prototype.forEach.call($("#admTabs").querySelectorAll("button"), function(b){
+      b.addEventListener("click", function(){ admTab = b.getAttribute("data-tab"); renderAdmShell(); });
+    });
+    renderAdm();
+  }
+
+  function admUnlock(){
+    sessionStorage.setItem("mahjoub-adm", "1");
+    $("#admLock").hidden = true;
+    $("#admMain").hidden = false;
+    $("#admFoot").hidden = false;
+    admLang = lang;
+    renderAdmShell();
+  }
+  function admOpen(){
+    $("#adm").classList.add("open");
+    $("#adm").setAttribute("aria-hidden", "false");
+    if (sessionStorage.getItem("mahjoub-adm") === "1") admUnlock();
+    else { $("#admLock").hidden = false; $("#admMain").hidden = true; $("#admFoot").hidden = true; setTimeout(function(){ $("#admPin").focus(); }, 200); }
+  }
+  function admClose(){
+    $("#adm").classList.remove("open");
+    $("#adm").setAttribute("aria-hidden", "true");
+  }
+
+  function exportJSON(){
+    var txt = JSON.stringify(buildStore(), null, 2);
+    downloadFile("mahjoub-contenido.json", txt, "application/json");
+    toast("JSON descargado");
+  }
+  function downloadFile(name, text, type){
+    var a = document.createElement("a");
+    var url = "";
+    try {
+      var blob = new Blob([text], {type: type || "text/plain"});
+      url = URL.createObjectURL(blob);
+      a.href = url;
+    } catch(e){
+      a.href = "data:" + (type || "text/plain") + ";charset=utf-8," + encodeURIComponent(text);
+    }
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function(){
+      if (url && URL.revokeObjectURL) URL.revokeObjectURL(url);
+      a.remove();
+    }, 1500);
+  }
+  function exportHTML(){
+    fetch(location.href, {cache:"no-store"}).then(function(r){ return r.text(); }).then(function(html){
+      var json = JSON.stringify(buildStore()).replace(/</g, "\\u003c");
+      var tag = '<script id="site-config" type="application/json">' + json + "<" + "/script>";
+      var re = /<script id="site-config"[\s\S]*?<\/script>/;
+      if (re.test(html)){
+        html = html.replace(re, tag);
+      } else {
+        var anchor = html.indexOf("<script>\n(function(){");
+        if (anchor === -1) anchor = html.indexOf("<script>");
+        html = html.slice(0, anchor) + tag + "\n" + html.slice(anchor);
+      }
+      downloadFile("index.html", html, "text/html");
+      toast("HTML exportado");
+    }).catch(function(){
+      toast("No se pudo leer el HTML: usa JSON");
+    });
+  }
+
+  function initAdmin(){
+    $("#admFab").addEventListener("click", admOpen);
+    $("#adm").querySelectorAll("[data-close]").forEach(function(el){
+      el.addEventListener("click", admClose);
+    });
+    $("#admEnter").addEventListener("click", function(){
+      if ($("#admPin").value.trim() === String(SETTINGS.pin || "2026")) admUnlock();
+      else { $("#admPin").value = ""; $("#admPin").placeholder = "PIN incorrecto"; }
+    });
+    $("#admPin").addEventListener("keydown", function(e){ if (e.key === "Enter") $("#admEnter").click(); });
+    $("#admSave").addEventListener("click", function(){
+      saveLocal();
+      if (sbConf()){
+        sbPush().then(function(){ toast("Guardado en Supabase"); })
+               .catch(function(e){ toast("Supabase: " + e.message); });
+      }
+    });
+    $("#admExport").addEventListener("click", exportHTML);
+    $("#admExportJson").addEventListener("click", exportJSON);
+    $("#admReset").addEventListener("click", function(){
+      if (confirm("¿Restablecer todo el contenido a los valores originales?")){
+        try { localStorage.removeItem(SITE_KEY); } catch(e){}
+        location.href = location.pathname + location.search;
+      }
+    });
+    document.addEventListener("keydown", function(e){
+      if (e.ctrlKey && e.shiftKey && (e.key === "A" || e.key === "a")){ e.preventDefault(); admOpen(); }
+      if (e.key === "Escape" && $("#adm").classList.contains("open")) admClose();
+    });
+    var taps = 0, tapT = null;
+    var av = $("#avatar");
+    if (av){
+      av.addEventListener("click", function(){
+        taps++;
+        clearTimeout(tapT);
+        tapT = setTimeout(function(){ taps = 0; }, 1600);
+        if (taps >= 4){ taps = 0; admOpen(); }
+      });
+    }
+
+    function checkHash(){ if (location.hash === "#admin") admOpen(); }
+    checkHash();
+    window.addEventListener("hashchange", checkHash);
+  }
+
+
+  initAdmin();
 
   boot();
+
+  setTimeout(sbSync, 900);
 })();
 </script>
 </body>
