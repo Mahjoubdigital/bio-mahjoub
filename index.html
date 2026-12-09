@@ -6,7 +6,7 @@
 <title>Mahjoub.click — Diseñador Web WordPress &amp; SEO Local</title>
 <meta name="description" content="Mahjoub.click — diseñador web WordPress y SEO local. Webs rápidas, seguras y visibles en Google. Presupuesto gratuito por WhatsApp.">
 <meta name="theme-color" content="#6113ad">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%2312121a'/><text x='32' y='46' font-family='Georgia,serif' font-size='38' font-weight='700' fill='%23fff' text-anchor='middle'>M</text><circle cx='32' cy='12' r='5' fill='%236c63ff'/></svg>">
+<link rel="icon" href="https://vbsyvzkainkcxoolhtbs.supabase.co/storage/v1/object/public/site-media/img-1796803357858-ubzs.jpg">
 <style>
 :root{
     --gold:#6113ad; --gold-d:#4a0d82; --gold-l:#7a2bc4;
@@ -65,12 +65,10 @@
     display:flex;align-items:center;justify-content:center;overflow:visible;
   }
   .avatar img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
-  .avatar .mono{
-    font-family:Georgia,"Times New Roman",serif;font-weight:700;color:#fff;
-    font-size:66px;line-height:1;transform:translateY(-2px);
-    text-shadow:0 2px 10px rgba(0,0,0,.5);
+  .avatar.empty{
+    background:linear-gradient(145deg,#7a2bc4,#4a0d82);
   }
-  .avatar .coin{
+  .avatar .coin-legacy{
     position:absolute;top:4px;left:50%;transform:translateX(-50%);
     width:22px;height:22px;border-radius:50%;
     background:radial-gradient(circle at 32% 28%, #f0e0b4, var(--gold-l) 45%, var(--gold-d) 100%);
@@ -366,7 +364,8 @@
     display:flex;align-items:center;justify-content:center;position:relative;
     box-shadow:0 0 0 2px rgba(255,255,255,.75);
   }
-  .cav span{font-family:Georgia,serif;font-size:20px;font-weight:700;color:#fff;line-height:1}
+  .cav img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
+  .cav.empty{background:linear-gradient(145deg,#7a2bc4,#4a0d82)}
   .cav i{position:absolute;top:-2px;left:50%;transform:translateX(-50%);
     width:8px;height:8px;border-radius:50%;background:var(--gold-l);box-shadow:0 0 0 1.5px #12121a}
   .cmeta{flex:1;min-width:0}
@@ -482,7 +481,6 @@
     .cat-name{font-size:calc(var(--fs-cat) * var(--mob))}
     h1.name{font-size:calc(var(--fs-name) * var(--mob))}
     .avatar{width:122px;height:122px}
-    .avatar .mono{font-size:58px}
     .flag{width:30px;height:23px}
     .qbtn{height:58px}
     .acc-btn{min-height:60px;font-size:calc(var(--fs-acc) * var(--mob));padding:0 13px;gap:11px}
@@ -753,10 +751,7 @@
 <main class="wrap">
 
   <header class="profile">
-    <div class="avatar" id="avatar">
-      <span class="mono">M</span>
-      <i class="coin"></i>
-    </div>
+    <div class="avatar" id="avatar" aria-live="polite"></div>
     <h1 class="name" id="i-name">Mahjoub.click</h1>
     <p class="tagline" id="i-tagline">Diseñador Web WordPress &amp; SEO Local</p>
     <p class="desc" id="i-desc"></p>
@@ -862,7 +857,7 @@
 <div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="chatName">
   <div class="chat">
     <div class="chead">
-      <div class="cav"><span>M</span><i></i></div>
+      <div class="cav" id="chatAv"></div>
       <div class="cmeta">
         <b id="chatName">Asistente de Mahjoub</b>
         <small><i class="live"></i><span id="i-online">En línea</span></small>
@@ -1455,7 +1450,7 @@
     whatsapp: CONFIG.whatsapp,
     email: CONFIG.email,
     site: CONFIG.site,
-    avatar: CONFIG.avatarUrl || "",
+    avatar: CONFIG.avatarUrl || "https://vbsyvzkainkcxoolhtbs.supabase.co/storage/v1/object/public/site-media/img-1796803357858-ubzs.jpg",
     pin: "2026",
     defaultLang: CONFIG.defaultLang,
     showFab: false,
@@ -2482,11 +2477,33 @@
   function paintAvatar(){
     var src = imgSrc(SETTINGS.avatar);
     var av = $("#avatar");
+    var chatAv = $("#chatAv");
     if (src){
-      av.innerHTML = '<img src="' + src + '" alt="' + esc(SETTINGS.name || "") + '">';
-    } else if (!av.querySelector(".mono")){
-      av.innerHTML = '<span class="mono">M</span><i class="coin"></i>';
+      if (!av.querySelector("img") || av.querySelector("img").getAttribute("src") !== src){
+        av.innerHTML = '<img src="' + src + '" alt="' + esc(SETTINGS.name || "") + '">';
+      }
+      av.classList.remove("empty");
+      if (chatAv){
+        chatAv.innerHTML = '<img src="' + src + '" alt="">';
+        chatAv.classList.remove("empty");
+      }
+    } else {
+      av.innerHTML = "";
+      av.classList.add("empty");
+      if (chatAv){ chatAv.innerHTML = ""; chatAv.classList.add("empty"); }
     }
+    setFavicon(src);
+  }
+
+  function setFavicon(src){
+    if (!src) return;
+    var link = document.querySelector('link[rel="icon"]');
+    if (!link){
+      link = document.createElement("link");
+      link.rel = "icon";
+      document.head.appendChild(link);
+    }
+    link.href = src;
   }
 
   function boot(){
