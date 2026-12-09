@@ -1564,6 +1564,10 @@
     applyColors();
     applyTypography();
     applyFab();
+    // Migración: avatares guardados como referencia interna -> URL/base64 real
+    if (SETTINGS.avatar && !/^(data:|https?:)/i.test(SETTINGS.avatar) && EXTRA[SETTINGS.avatar]){
+      SETTINGS.avatar = EXTRA[SETTINGS.avatar];
+    }
   }
 
   function loadStore(){
@@ -1635,6 +1639,10 @@
     var c = sbConf();
     if (!c) return Promise.reject(new Error("Supabase sin configurar"));
     var body = [{id:"main", data: buildStore(), updated_at: new Date().toISOString()}];
+    var payload = JSON.stringify(body);
+    if (payload.length > 1200000){
+      return Promise.reject(new Error("El contenido supera ~1,2 MB por imágenes en base64. Vuelve a subir la imagen con Supabase conectado para que se guarde como URL."));
+    }
     var url = sbBase() + "/rest/v1/" + sbTable();
     return fetch(url, {
       method: "POST",
@@ -1642,10 +1650,10 @@
         "Content-Type": "application/json",
         "Prefer": "resolution=merge-duplicates,return=minimal"
       }),
-      body: JSON.stringify(body)
+      body: payload
     }).then(function(r){
       if (!r.ok) return r.text().then(function(t){
-        throw new Error("HTTP " + r.status + (t ? " · " + t.slice(0, 90) : ""));
+        throw new Error("HTTP " + r.status + (t ? " · " + t.slice(0, 120) : ""));
       });
       return true;
     });
@@ -1680,6 +1688,27 @@
     });
   }
 
+  function sbErr(e){
+    var m = String((e && e.message) || e || "");
+    if (m.indexOf("42501") !== -1)
+      return "Permiso denegado (42501): falta el GRANT para el rol anon. Ejecuta la sección «1b) Permisos» del SQL del panel.";
+    if (m.indexOf("42P01") !== -1)
+      return "La tabla site_content no existe: ejecuta el SQL completo del panel.";
+    if (m.indexOf("PGRST205") !== -1)
+      return "Tabla no encontrada en la API: revisa el nombre de la tabla en el panel.";
+    if (m.indexOf("23505") !== -1)
+      return "Conflicto de clave (23505): revisa que id sea texto y primary key.";
+    if (m.indexOf("401") !== -1)
+      return "Clave anon inválida o proyecto pausado (401).";
+    if (m.indexOf("403") !== -1)
+      return "Sin permisos (403): revisa las políticas RLS y el GRANT de la tabla.";
+    if (m.indexOf("404") !== -1)
+      return "No encontrado (404): revisa Project URL, tabla o bucket.";
+    if (m.indexOf("Failed to fetch") !== -1 || m.indexOf("NetworkError") !== -1)
+      return "No se pudo conectar: URL incorrecta, proyecto pausado o bloqueador/CORS.";
+    return m.replace(/^HTTP \d+ · /, "").slice(0, 200);
+  }
+
   function sbStatus(state, msg){
     var dot = document.getElementById("sbDot");
     var txt = document.getElementById("sbMsg");
@@ -1706,12 +1735,12 @@
         sbStatus("ok", "Contenido cargado desde Supabase");
       } else if (localTs > remoteTs){
         sbPush().then(function(){ sbStatus("ok", "Subido desde este navegador"); })
-               .catch(function(e){ sbStatus("err", e.message); });
+               .catch(function(e){ sbStatus("err", sbErr(e)); });
       } else {
         sbStatus("ok", "Sincronizado");
       }
     }).catch(function(e){
-      sbStatus("err", e.message);
+      sbStatus("err", sbErr(e));
     });
   }
 
@@ -1722,30 +1751,25 @@
     sbTimer = setTimeout(function(){
       saveLocal(true);
       sbPush().then(function(){ sbStatus("ok", "Guardado en Supabase"); })
-             .catch(function(e){ sbStatus("err", e.message); });
+             .catch(function(e){ sbStatus("err", sbErr(e)); });
     }, 2200);
   }
 
   function storeImage(dataUrl, cb){
     if (!sbConf()){
-      var k0 = "u" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
-      EXTRA[k0] = dataUrl;
-      cb(k0);
+      cb(dataUrl);
+      toast("Sin Supabase: la imagen solo se verá en este navegador");
       return;
     }
     toast("Subiendo a Supabase…");
     sbUpload(dataUrl, "img").then(function(pub){
-      var k = "u" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
-      EXTRA[k] = pub;
-      cb(k);
+      cb(pub);                       // URL pública: viaja en settings y no depende de EXTRA
       toast("Imagen en Supabase Storage");
       if (admTab === "sbmedia"){ GAL.items = null; galLoad(true); }
       sbAuto();
     }).catch(function(e){
-      var k2 = "u" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
-      EXTRA[k2] = dataUrl;
-      cb(k2);
-      toast("Subida falló · guardada local");
+      cb(dataUrl);
+      toast("Subida falló (" + sbErr(e) + ") · la imagen NO se verá en otros dispositivos");
       console.warn(e);
     });
   }
@@ -2495,6 +2519,11 @@
     "create policy \"sc_read\" on public.site_content for select using (true);",
     "create policy \"sc_insert\" on public.site_content for insert with check (true);",
     "create policy \"sc_update\" on public.site_content for update using (true) with check (true);",
+    "",
+    "-- 1b) Permisos para el rol anon (arregla el error 42501)",
+    "grant usage on schema public to anon, authenticated;",
+    "grant select, insert, update on public.site_content to anon, authenticated;",
+    "grant usage, select on all sequences in schema public to anon, authenticated;",
     "",
     "-- 2) Bucket publico para imagenes",
     "insert into storage.buckets (id, name, public)",
@@ -3276,7 +3305,11 @@
         el.addEventListener(ev, function(){ fn(el); });
       });
     }
-    on("[data-av=pick]","click",function(){ pickImage(function(d){ storeImage(d, function(ref){ SETTINGS.avatar = ref; renderAll(); renderAdm(); }); }); });
+    on("[data-av=pick]","click",function(){ pickImage(function(d){ storeImage(d, function(ref){
+      SETTINGS.avatar = ref; renderAll(); renderAdm();
+      if (sbConf()){ saveLocal(true); sbPush().then(function(){ toast("Foto de perfil guardada en Supabase"); })
+        .catch(function(e){ toast("Supabase: " + sbErr(e)); }); }
+    }); }); });
     on("[data-av=del]","click",function(){ SETTINGS.avatar = ""; renderAll(); renderAdm(); });
     on("[data-og=pick]","click",function(){ pickImage(function(d){ storeImage(d, function(ref){ SETTINGS.ogImage = ref; applySEO(); renderAdm(); }); }); });
     on("[data-og=del]","click",function(){ SETTINGS.ogImage = ""; applySEO(); renderAdm(); });
@@ -3395,7 +3428,7 @@
         return sbPush().then(function(){
           sbStatus("ok", row ? "Conexión correcta · contenido sincronizado" : "Conexión correcta · tabla creada");
         });
-      }).catch(function(e){ sbStatus("err", e.message); });
+      }).catch(function(e){ sbStatus("err", sbErr(e)); });
     });
     on('[data-sb="pull"]', function(){
       if (!sbConf()){ sbStatus("err", "Supabase sin configurar"); return; }
@@ -3408,7 +3441,7 @@
         renderAll(); setLang(lang); renderAdmShell();
         sbStatus("ok", "Contenido restaurado desde Supabase");
         toast("Contenido descargado");
-      }).catch(function(e){ sbStatus("err", e.message); });
+      }).catch(function(e){ sbStatus("err", sbErr(e)); });
     });
     on('[data-sb="push"]', function(){
       if (!sbConf()){ sbStatus("err", "Supabase sin configurar"); return; }
@@ -3417,7 +3450,7 @@
       sbPush().then(function(){
         sbStatus("ok", "Contenido e imágenes subidos");
         toast("Subido a Supabase");
-      }).catch(function(e){ sbStatus("err", e.message); });
+      }).catch(function(e){ sbStatus("err", sbErr(e)); });
     });
     on('[data-sb="off"]', function(){
       SETTINGS.supabase = {url:"", key:"", table:"site_content", bucket:"site-media", auto:true};
@@ -3553,11 +3586,20 @@
     });
     $("#admPin").addEventListener("keydown", function(e){ if (e.key === "Enter") $("#admEnter").click(); });
     $("#admSave").addEventListener("click", function(){
-      saveLocal();
-      if (sbConf()){
-        sbPush().then(function(){ toast("Guardado en Supabase"); })
-               .catch(function(e){ toast("Supabase: " + e.message); });
+      var okLocal = saveLocal(true);
+      if (!sbConf()){
+        toast(okLocal ? "Guardado local · Supabase sin conectar" : "Sin espacio: exporta el HTML");
+        return;
       }
+      toast("Guardando en Supabase…");
+      sbPush().then(function(){
+        toast("Guardado en Supabase");
+        sbStatus("ok", "Guardado en Supabase");
+      }).catch(function(e){
+        var msg = sbErr(e);
+        toast("Supabase: " + msg);
+        sbStatus("err", msg);
+      });
     });
     $("#admExport").addEventListener("click", exportHTML);
     $("#admExportJson").addEventListener("click", exportJSON);
