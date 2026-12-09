@@ -1448,6 +1448,7 @@
   };
 
   var SITE_KEY = "mahjoub-site-v1";
+  var LOCAL_EDITS = false;   // true solo si hay cambios hechos en ESTE navegador
   var SETTINGS = {
     name: "Mahjoub.click",
     phone: CONFIG.phone,
@@ -1578,12 +1579,15 @@
     }
     if (!cfg){
       try { cfg = JSON.parse(localStorage.getItem(SITE_KEY) || "null"); } catch(e){}
+      // Si viene de este navegador, puede haber ediciones sin subir
+      LOCAL_EDITS = !!cfg;
     }
     applyStore(cfg);
   }
 
   function saveLocal(silent){
     SETTINGS.savedAt = Date.now();
+    LOCAL_EDITS = true;
     try {
       localStorage.setItem(SITE_KEY, JSON.stringify(buildStore()));
       if (!silent) toast("Guardado en este navegador");
@@ -1723,13 +1727,16 @@
     sbPull().then(function(row){
       var remoteTs = row ? (Date.parse(row.updated_at) || 0) : 0;
       var localTs = SETTINGS.savedAt || 0;
-      if (row && row.data && remoteTs > localTs){
+      var takeRemote = row && row.data && (!LOCAL_EDITS || remoteTs > localTs);
+      if (takeRemote){
         if ($("#adm") && $("#adm").classList.contains("open")){
           sbStatus("ok", "Hay contenido remoto más reciente · pulsa «Traer de Supabase»");
           return;
         }
         applyStore(row.data);
         SETTINGS.savedAt = remoteTs;
+        LOCAL_EDITS = false;
+        try { localStorage.setItem(SITE_KEY, JSON.stringify(buildStore())); } catch(e){}
         renderAll();
         setLang(lang);
         sbStatus("ok", "Contenido cargado desde Supabase");
@@ -3437,7 +3444,9 @@
         if (!row || !row.data){ sbStatus("err", "No hay contenido guardado aún"); return; }
         applyStore(row.data);
         SETTINGS.savedAt = Date.parse(row.updated_at) || Date.now();
+        LOCAL_EDITS = false;
         saveLocal(true);
+        LOCAL_EDITS = false;
         renderAll(); setLang(lang); renderAdmShell();
         sbStatus("ok", "Contenido restaurado desde Supabase");
         toast("Contenido descargado");
