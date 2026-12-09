@@ -528,6 +528,24 @@
     color:#7d7691;background:#faf8ff;border:1px dashed #d9d0ec;border-radius:10px;grid-column:1/-1;
   }
   .gal-empty b{color:#6113ad}
+  .gal-drop{
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+    padding:18px 14px;margin-bottom:12px;text-align:center;cursor:pointer;
+    background:#faf8ff;border:1.5px dashed #cdc2e6;border-radius:11px;color:#3a3450;
+    transition:border-color .18s ease, background .18s ease, box-shadow .18s ease;
+  }
+  .gal-drop:hover{border-color:#6113ad;background:#f5eefd}
+  .gal-drop:focus-visible{outline:none;border-color:#6113ad;box-shadow:0 0 0 3px rgba(97,19,173,.14)}
+  .gal-drop.over{border-color:#6113ad;background:#f0e8fa;box-shadow:0 0 0 3px rgba(97,19,173,.12)}
+  .gal-drop.busy{cursor:progress;opacity:.75}
+  .gal-drop svg{width:26px;height:26px;fill:#6113ad;margin-bottom:2px}
+  .gal-drop b{font-size:12px;font-weight:800;line-height:1.35}
+  .gal-drop span{font-size:10.5px;color:#8d86a3;line-height:1.4}
+  .gal-drop .gal-prog{
+    display:none;margin-top:4px;font-size:11px;font-weight:800;color:#6113ad;
+    background:#f0e8fa;border:1px solid #e2d6f3;border-radius:999px;padding:1px 9px;
+  }
+  .gal-drop.busy .gal-prog{display:inline-block}
   .adm-guide{margin-top:14px;border:1px solid #ece7f6;border-radius:10px;background:#faf8ff;padding:0 11px}
   .adm-guide summary{cursor:pointer;padding:10px 0;font-size:11.5px;font-weight:800;color:#6113ad;letter-spacing:.02em}
   .adm-guide ol{margin:0 0 11px;padding-left:17px}
@@ -622,13 +640,21 @@
     padding:6px 0;font-family:inherit;font-size:11px;font-weight:800;cursor:pointer;letter-spacing:.04em;
   }
   .adm-langbar button.on{background:#6113ad;border-color:#6113ad;color:#fff}
-  .adm-tabs{display:flex;gap:6px;padding:8px 16px;overflow-x:auto;border-bottom:1px solid #eee9f6;flex:0 0 auto;scrollbar-width:none}
-  .adm-tabs::-webkit-scrollbar{display:none}
+  .adm-tabs{display:flex;flex-wrap:wrap;gap:6px;padding:8px 16px;overflow:visible;border-bottom:1px solid #eee9f6;flex:0 0 auto}
   .adm-tabs button{
     white-space:nowrap;border:1px solid #e3ddf2;background:#fff;color:#5f5378;border-radius:999px;
-    padding:6px 11px;font-family:inherit;font-size:11px;font-weight:700;cursor:pointer;
+    padding:6px 9px;font-family:inherit;font-size:11px;font-weight:700;cursor:pointer;
   }
   .adm-tabs button.on{background:#f0e8fa;border-color:#6113ad;color:#6113ad}
+  @media (max-width:600px){
+    .adm-tabs{padding:8px 12px;gap:5px}
+    .adm-tabs button{padding:5px 8px;font-size:10.5px}
+    .gal-drop{padding:16px 12px}
+  }
+  @media (max-width:380px){
+    .adm-tabs{padding:7px 10px;gap:4px}
+    .adm-tabs button{padding:5px 7px;font-size:10px}
+  }
   .adm-body{flex:1;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;padding:14px 18px 26px;background:#fcfbfe}
   .adm-body::-webkit-scrollbar{width:6px}
   .adm-body::-webkit-scrollbar-thumb{background:#ddd6ec;border-radius:99px}
@@ -2573,7 +2599,7 @@
 
   var admTab = "perfil";
   var admLang = lang;
-  var ADM_TABS = [["perfil","Perfil"],["secciones","Secciones"],["carrusel","Carrusel"],["media","Catálogo"],["planes","Planes"],["ajustes","Ajustes"],["type","Diseño"],["seo","SEO"],["supabase","Supabase"],["sbmedia","Galería"]];
+  var ADM_TABS = [["perfil","Perfil"],["secciones","Secciones"],["carrusel","Carrusel"],["media","Catálogo"],["planes","Planes"],["ajustes","Ajustes"],["type","Diseño"],["seo","SEO"],["supabase","Supabase"],["sbmedia","Biblioteca"]];
 
   function getRoot(k){ return k === "i18n" ? I18N : (k === "settings" ? SETTINGS : MEDIA); }
   function resolvePath(path){
@@ -2617,6 +2643,7 @@
 
   /* ===================== SUPABASE GALLERY ===================== */
   var GAL = {items:null, loading:false, err:"", ts:0};
+  var GAL_UP = {busy:false};
 
   function galPublicUrl(name){
     return sbBase() + "/storage/v1/object/public/" + sbBucket() + "/" + encodeURIComponent(name);
@@ -2691,6 +2718,116 @@
     bindGal(box);
   }
 
+  function galCompress(file, cb){
+    var r = new FileReader();
+    r.onload = function(){
+      var raw = String(r.result || "");
+      var im;
+      try { im = new Image(); } catch(e){ cb(raw || null); return; }
+      var done = false;
+      function finish(v){ if (done) return; done = true; clearTimeout(timer); cb(v || raw || null); }
+      var timer = setTimeout(function(){ finish(raw); }, 1500);
+      im.onload = function(){
+        try {
+          var max = 1400, w = im.width || 0, h = im.height || 0;
+          if (!w || !h) return finish(raw);
+          if (w > max || h > max){
+            if (w >= h){ h = Math.round(h * max / w); w = max; }
+            else { w = Math.round(w * max / h); h = max; }
+          }
+          var c = document.createElement("canvas");
+          c.width = w; c.height = h;
+          var ctx = c.getContext("2d");
+          if (!ctx) return finish(raw);
+          ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, w, h);
+          ctx.drawImage(im, 0, 0, w, h);
+          finish(c.toDataURL("image/jpeg", 0.82));
+        } catch(e){ finish(raw); }
+      };
+      im.onerror = function(){ finish(raw); };
+      try { im.src = raw; } catch(e){ finish(raw); }
+    };
+    r.onerror = function(){ cb(null); };
+    r.readAsDataURL(file);
+  }
+
+  function galIsImage(f){
+    if (!f) return false;
+    var ty = String(f.type || "");
+    var nm = String(f.name || "");
+    return /^image\//i.test(ty) || /\.(jpe?g|png|gif|webp|avif|bmp)$/i.test(nm);
+  }
+
+  function galUploadFiles(files){
+    if (GAL_UP.busy){ toast("Subiendo imágenes… espera a que termine"); return; }
+    if (!sbConf()){ toast("Conecta Supabase para guardar en la nube"); return; }
+    var list = Array.prototype.filter.call(files || [], galIsImage);
+    if (!list.length){ toast("Selecciona archivos de imagen"); return; }
+    GAL_UP.busy = true;
+    var zone = document.getElementById("galDrop");
+    if (zone) zone.classList.add("busy");
+    var i = 0, ok = 0, fails = [];
+    function prog(){
+      var p = document.getElementById("galProg");
+      if (p) p.textContent = Math.min(i, list.length) + "/" + list.length;
+    }
+    function done(){
+      GAL_UP.busy = false;
+      if (zone) zone.classList.remove("busy");
+      var p = document.getElementById("galProg");
+      if (p) p.textContent = "";
+      if (ok){ GAL.items = null; galLoad(true); }
+      if (fails.length){
+        toast((ok ? ok + " subidas · " : "") + fails.length + " fallaron: " + fails[0]);
+      } else {
+        toast(ok === 1 ? "1 imagen subida" : ok + " imágenes subidas");
+      }
+    }
+    function step(){
+      if (i >= list.length) return done();
+      var f = list[i];
+      i++; prog();
+      galCompress(f, function(dataUrl){
+        if (!dataUrl){ fails.push("No se pudo leer " + (f.name || "la imagen")); return step(); }
+        sbUpload(dataUrl, "gal").then(function(){ ok++; step(); }, function(e){ fails.push(sbErr(e)); step(); });
+      });
+    }
+    prog();
+    step();
+  }
+
+  function galBindZone(scope){
+    if (!scope || !scope.querySelector) return;
+    var zone = scope.querySelector("#galDrop");
+    var inp = scope.querySelector("#galInput");
+    if (!zone || !inp || zone._bound) return;
+    zone._bound = true;
+    function pick(){ if (!GAL_UP.busy) inp.click(); }
+    zone.addEventListener("click", pick);
+    zone.addEventListener("keydown", function(e){
+      if (e.key === "Enter" || e.key === " " || e.key === "Spacebar"){ e.preventDefault(); pick(); }
+    });
+    ["dragenter", "dragover"].forEach(function(ev){
+      zone.addEventListener(ev, function(e){
+        e.preventDefault(); e.stopPropagation();
+        if (!GAL_UP.busy) zone.classList.add("over");
+      });
+    });
+    zone.addEventListener("dragleave", function(e){
+      e.preventDefault();
+      if (!zone.contains(e.relatedTarget)) zone.classList.remove("over");
+    });
+    zone.addEventListener("drop", function(e){
+      e.preventDefault(); e.stopPropagation();
+      zone.classList.remove("over");
+      galUploadFiles(e.dataTransfer && e.dataTransfer.files);
+    });
+    inp.addEventListener("change", function(){
+      galUploadFiles(inp.files);
+      inp.value = "";
+    });
+  }
+
   function galLoad(force){
     if (!sbConf()) return;
     if (GAL.loading) return;
@@ -2749,6 +2886,7 @@
   }
 
   function bindGal(scope){
+    galBindZone(scope);
     function on(sel, ev, fn){
       Array.prototype.forEach.call(scope.querySelectorAll(sel), function(el){
         el.addEventListener(ev, function(){ fn(el); });
@@ -3285,13 +3423,19 @@
         '<li>Pega ambos valores en los campos de esta pestaña. No uses nunca la <b>service_role</b> en el navegador.</li>' +
         '<li>Pulsa <b>Probar conexión</b>: el punto debe quedar verde.</li>' +
         '<li>Comprueba en <b>Storage</b> que existe el bucket <b>site-media</b> y que es público.</li>' +
-        '<li>Sube una imagen desde Carrusel, Galería o Catálogo y verifica que aparece en la pestaña <b>Galería</b>.</li>' +
+        '<li>Sube una imagen desde Carrusel, Galería o Catálogo y verifica que aparece en la pestaña <b>Biblioteca</b>.</li>' +
         '<li>Guarda y recarga en otro navegador para confirmar que el contenido viaja con Supabase.</li>' +
         "</ol></details>";
     }
 
     if (admTab === "sbmedia"){
       var galOk = !!sbConf();
+      html += '<div class="gal-drop" id="galDrop" role="button" tabindex="0" aria-label="Arrastra imágenes aquí o haz clic para elegirlas">' +
+        '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l4.5 4.5-1.4 1.4L13 7v8h-2V7L8.9 8.9 7.5 7.5 12 3zM5 18h14v2H5z"/></svg>' +
+        '<b>Arrastra imágenes aquí o haz clic para elegirlas</b>' +
+        '<span>Se guardan en Supabase → site-media</span>' +
+        '<i class="gal-prog" id="galProg" aria-live="polite"></i></div>' +
+        '<input type="file" id="galInput" accept="image/*" multiple hidden>';
       html += '<div class="sb-state"><i class="sb-dot" id="galDot"></i><span id="galMsg">' +
         (galOk ? "Pulsa «Actualizar» para listar site-media" : "Supabase sin configurar") + "</span></div>";
       html += '<div class="sb-actions" style="grid-template-columns:1fr">' +
@@ -3299,7 +3443,7 @@
       if (!galOk){
         html += '<p class="gal-empty">Conecta Supabase para ver las imágenes de <b>site-media</b> y reutilizarlas sin volver a subirlas.</p>';
         html += '<button class="adm-add" data-gal="go-sb">Ir a la pestaña Supabase</button>';
-        html += '<p class="adm-note">La galería lista el bucket con la Storage API, permite borrar archivos y reutilizarlos en el carrusel, la galería o el catálogo.</p>';
+        html += '<p class="adm-note">La biblioteca lista el bucket con la Storage API, permite borrar archivos y reutilizarlos en el carrusel, la galería o el catálogo.</p>';
       } else {
         html += '<div id="galList" class="gal-grid">' + galListHTML() + "</div>";
       }
