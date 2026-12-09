@@ -464,6 +464,7 @@
 
   @media (max-width:600px){
     .adm-panel{width:100%}
+    .gal-grid{grid-template-columns:1fr}
     .adm-body{padding:14px 14px 24px}
   }
   @media (max-width:380px){
@@ -510,19 +511,27 @@
   }
   .sb-actions{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px}
   /* ---------- SUPABASE GALLERY ---------- */
-  .gal-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px}
+  .gal-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
   .gal-card{
-    border:1px solid #ece7f6;border-radius:10px;background:#fff;overflow:hidden;
+    border:1px solid #ece7f6;border-radius:12px;background:#fff;overflow:hidden;
     display:flex;flex-direction:column;min-width:0;
+    box-shadow:0 2px 8px rgba(18,18,26,.05);
   }
-  .gal-thumb{aspect-ratio:1/1;background:#eceaf5;overflow:hidden}
-  .gal-thumb img{width:100%;height:100%;object-fit:cover;display:block}
-  .gal-meta{padding:6px 7px 2px;min-width:0}
-  .gal-meta b{display:block;font-size:10px;font-weight:700;color:#3a3450;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .gal-meta span{display:block;font-size:9px;color:#8d86a3;margin-top:1px}
-  .gal-tools{display:flex;flex-wrap:wrap;gap:3px;padding:5px 6px 0}
-  .gal-tools .adm-mini{font-size:9.5px;height:23px;padding:0 5px;flex:1 1 auto}
-  .gal-sel{width:calc(100% - 12px);margin:5px 6px 7px;font-size:10px;padding:4px 5px;border-radius:6px}
+  .gal-thumb{aspect-ratio:4/3;background:#eceaf5;overflow:hidden}
+  .gal-thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s ease}
+  .gal-card:hover .gal-thumb img{transform:scale(1.04)}
+  .gal-meta{padding:8px 10px 2px;min-width:0}
+  .gal-meta b{
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+    font-size:11.5px;font-weight:700;color:#3a3450;line-height:1.35;word-break:break-word;
+  }
+  .gal-meta span{display:block;font-size:10px;color:#8d86a3;margin-top:3px}
+  .gal-tools{display:grid;grid-template-columns:1fr 1fr;gap:5px;padding:8px 10px 0}
+  .gal-tools .adm-mini{
+    height:29px;padding:0 6px;font-size:10.5px;font-weight:700;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;
+  }
+  .gal-sel{width:calc(100% - 20px);margin:6px 10px 10px;font-size:11px;padding:6px 7px;border-radius:7px}
   .gal-empty{
     margin:0 0 8px;padding:16px 12px;text-align:center;font-size:11.5px;line-height:1.55;
     color:#7d7691;background:#faf8ff;border:1px dashed #d9d0ec;border-radius:10px;grid-column:1/-1;
@@ -2650,7 +2659,9 @@
   }
   function galShortName(n){
     n = String(n || "");
-    return n.length > 26 ? n.slice(0, 11) + "…" + n.slice(-10) : n;
+    if (n.length <= 30) return n;
+    var ext = (n.match(/\.[a-z0-9]+$/i) || [""])[0];
+    return n.slice(0, 22) + "…" + ext;
   }
   function galSize(bytes){
     var n = Number(bytes) || 0;
